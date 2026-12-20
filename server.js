@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8"><title>Havenrit</title>
 <meta name="claude:search" content="Havenrit is een 3D rijgame in een open stad bij zonsondergang. Je rijdt door de stad tussen verkeer en voetgangers en speelt een heistmissie: geld verdienen, een bank overvallen, de politie met sterren ontwijken, een sleutel kopen en een garage openen. Tik op de minimap voor een grote kaart. Low-poly look, speelbaar met toetsenbord of aanraakknoppen. Lijkt op open-wereld rijgames.">
