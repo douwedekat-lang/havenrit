@@ -551,5 +551,102 @@ function loop(t){requestAnimationFrame(loop);const dt=(mo||bigOpen)?0:Math.min(.
  else{orb+=dt*.25;cam.position.set(p.x+Math.cos(orb)*16,6,p.z+Math.sin(orb)*16);cam.lookAt(p.x,1.5,p.z)}
  if(bigOpen)(bv?drawBigE:drawBig)();
  rd.render(sc,cam)}
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket = io();
+const remotes = {};
+let myId = null;
+function createRemote(d) {
+  const car = mkCar(d.carColor || 0x4cc9f0, dec(d.carType || 1));
+  const man = mkMan(0x39ff8f);
+  const gn = new R.Mesh(new R.BoxGeometry(.2, .25, 1), mat(0x222222));
+  gn.position.set(.5, 1.3, .6);
+  man.add(gn);
+  remotes[d.id] = { data: d, car, man, gn };
+  updateRemote(d);
+}
+
+function updateRemote(d) {
+  let r = remotes[d.id];
+  if (!r) return createRemote(d);
+  if (r.data.carType !== d.carType || r.data.carColor !== d.carColor) {
+    sc.remove(r.car);
+    r.car = mkCar(d.carColor || 0x4cc9f0, dec(d.carType || 1));
+  }
+  r.data = d;
+  const out = (d.loc || 'out') === 'out';
+  r.car.visible = out && d.mode === 'car';
+  r.man.visible = out && d.mode === 'foot';
+  r.gn.visible = !!d.gun;
+  r.car.position.set(d.x, 0, d.z);
+  r.car.rotation.y = d.h;
+  r.man.position.set(d.x, 0, d.z);
+  r.man.rotation.y = d.h;
+}
+
+socket.on('initPlayers', ({ id, players }) => {
+  myId = id;
+  Object.values(players).forEach(pl => {
+    if (pl.id !== myId) createRemote(pl);
+  });
+});
+
+socket.on('playerJoined', pl => {
+  if (pl.id !== myId) {
+    createRemote(pl);
+    toast('Nieuwe speler in de stad!');
+  }
+});
+
+socket.on('playerUpdated', pl => {
+  if (pl.id !== myId) updateRemote(pl);
+});
+
+socket.on('playerLeft', id => {
+  const r = remotes[id];
+  if (r) {
+    sc.remove(r.car);
+    sc.remove(r.man);
+    delete remotes[id];
+  }
+});
+
+socket.on('playerShot', () => sfx('gun'));
+
+socket.on('gotHit', ({ dmg: hitDmg }) => {
+  dmg = Math.min(100, dmg + (hitDmg || 1) * 15);
+  sfx('hit');
+  toast('Beschoten door een andere speler!');
+  if (dmg >= 100 && state === 'play') over('Neergeschoten door een speler');
+});
+
+setInterval(() => {
+  if (!socket.connected) return;
+  const cur = T();
+  socket.emit('state', {
+    x: cur.x,
+    z: cur.z,
+    h: cur.h,
+    mode,
+    loc,
+    carType: CARS.indexOf(C),
+    carColor: pcol || C.c,
+    gun: !!gun
+  });
+}, 50);
+
+addEventListener('keydown', e => {
+  if (e.code === 'Space' && state === 'play' && mode === 'foot' && gun && !mo && !bigOpen) {
+    let hitId = null;
+    Object.values(remotes).forEach(r => {
+      const d = r.data;
+      if ((d.loc || 'out') !== 'out') return;
+      const dx = d.x - w.x, dz = d.z - w.z, dist = Math.hypot(dx, dz);
+      if (dist < 35 && (dx * Math.sin(w.h) + dz * Math.cos(w.h)) / dist > .9) hitId = d.id;
+    });
+    socket.emit('shoot', { hitId, dmg: gun.d });
+  }
+});
+
 requestAnimationFrame(loop);
 </script></body></html>
