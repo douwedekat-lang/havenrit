@@ -551,6 +551,7 @@ function loop(t){requestAnimationFrame(loop);const dt=(mo||bigOpen)?0:Math.min(.
  else{orb+=dt*.25;cam.position.set(p.x+Math.cos(orb)*16,6,p.z+Math.sin(orb)*16);cam.lookAt(p.x,1.5,p.z)}
  if(bigOpen)(bv?drawBigE:drawBig)();
  rd.render(sc,cam)}
+<script> 
 <script src="/socket.io/socket.io.js"></script>
 <script>
 const socket = io();
