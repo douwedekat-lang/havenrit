@@ -71,7 +71,7 @@ html,body{height:100%;margin:0;background:#2a1838;overflow:hidden;font-family:'B
 <div id="rd"><button id="rp" aria-label="Opnieuw">⏮</button><span id="rn">Radio 1</span><button id="rx" aria-label="Volgende">⏭</button></div>
 <div id="rm"><div class="g"><div class="r" data-r="0">Radio 1<small>Synthwave</small></div><div class="r" data-r="1">Radio 2<small>Hardcore</small></div><div class="r" data-r="2">Radio 3<small>Ponk</small></div><div class="r" data-r="3">Radio 4<small>Dadrock</small></div></div></div>
 <div id="md"><div class="pn"><h1 id="mt" style="font-size:30px"></h1><p id="mx"></p><input id="mi" inputmode="numeric" autocomplete="off" style="display:none"><div id="mb"></div></div></div>
-<div id="cr"><div id="cs"><h1>Havenrit</h1><p>Gemaakt door</p><h2>Leon</h2><p>Met hulp van</p><h2>Claude</h2><p>De code was 3188</p><p>Bedankt voor het spelen!</p></div></div>
+<div id="cr"><div id="cs"><h1>Havenrit</h1><p>Gemaakt door</p><h2>Leon</h2><p>Met hulp van</p><h2>Claude</h2><p>De code was 318</p><p>Bedankt voor het spelen!</p></div></div>
 <div class="tc" id="tl"><b data-k="left">◀</b><b data-k="right">▶</b></div>
 <div class="tc" id="tr"><b data-w="1" style="font-size:20px">🔫</b><b data-f="1" style="font-size:20px">🎆</b><b data-b="1" style="font-size:14px">BOM</b><b data-e="1">E</b><b data-k="br" style="font-size:14px">DRIFT</b><b data-k="down">▼</b><b data-k="up">▲</b></div>
 <div id="ov"><div class="pn"><h1 id="ti">Havenrit</h1><p id="tx">Missie Sleutelspel: de garage zit op slot. Verdien €500, koop een geweer, overval de bank, ontsnap aan de politie, koop een sleutel en zoek de code in de garage.</p><div id="note"></div><p>Pijltjes of WASD sturen, spatie drift (te voet: schieten). E is uitstappen, instappen en deuren. M zet geluid uit. Houd R ingedrukt en kies met je muis een radiozender. B plakt een sticky bomb. 1-9 kiest je wapen (1 = handen), met een wapen richt en schiet je met de muis (of tik op het scherm), F steekt vuurwerk af. Tik op de minimap voor een grote kaart en klik daarop om een route te zetten. Op je telefoon gebruik je de knoppen.</p><input id="cd" placeholder="Voer code in" inputmode="numeric" autocomplete="off"><p id="er"></p><div id="slt" style="display:none"></div><button id="go">Start</button><button id="fr" style="display:none;margin-left:10px">Verder spelen</button></div></div>
@@ -143,7 +143,7 @@ function reach(){const s=stage;sc.remove(dp.g);dp=null;
 function spawnDrop(x,z,col){if(dp)sc.remove(dp.g);
  const g=new R.Group(),b=new R.Mesh(new R.CylinderGeometry(4,4,.3,20),new R.MeshBasicMaterial({color:col}));b.position.y=.3;g.add(b);
  const l=new R.Mesh(new R.CylinderGeometry(3,3,60,16,1,true),new R.MeshBasicMaterial({color:col,transparent:true,opacity:.3,side:R.DoubleSide}));l.position.y=30;g.add(l);g.position.set(x,0,z);sc.add(g);dp={g,x,z,c:'#'+col.toString(16).padStart(6,'0')}}
-function win(){state='over';$('ms').style.display='none';lv=Math.min(2,lv+1);$('fr').style.display='inline-block';$('ti').textContent='Garage open!';$('tx').textContent='Je hebt de code 3188 gevonden en de missie gehaald. Kies Verder spelen om vrij rond te rijden met je nieuwe sportwagen, of Opnieuw om de missie nog eens te spelen.';$('note').textContent='3188';$('note').style.display='block';$('go').textContent='Opnieuw';$('ov').style.display='flex'}
+function win(){state='over';$('ms').style.display='none';lv=Math.min(2,lv+1);$('fr').style.display='inline-block';$('ti').textContent='Garage open!';$('tx').textContent='Je hebt de code 318 gevonden en de missie gehaald. Kies Verder spelen om vrij rond te rijden met je nieuwe sportwagen, of Opnieuw om de missie nog eens te spelen.';$('note').textContent='318';$('note').style.display='block';$('go').textContent='Opnieuw';$('ov').style.display='flex'}
 let ok=false;
 $('go').onclick=()=>{if(!ok){if($('cd').value.replace(/\D/g,'')!=='676767'){$('er').textContent='Verkeerde code. Probeer opnieuw.';return}ok=true;$('cd').style.display='none';$('er').textContent='';initAudio();showSlots();return}initAudio();start()};
 $('cd').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
@@ -234,7 +234,7 @@ function bankAct(){
   else if(sub===2){cash+=2000;sub=3;gd.visible=false;stage=stage>=7?8:4;ws=3;cht=40;sfx('alarm');ht='ALARM! Ren naar de groene vlek bij de deur en druk op E';toast('Buit: €2000!')}}}
 function garAct(){const i=SP.findIndex(s=>Math.hypot(w.x-(1600+s.x),w.z-s.z)<3.2);
  if(i<0)return toast('Zoek bij de kratten, de auto en de werkbank');
- if(stage>=7)return toast('Je hebt de code al gevonden');if(i===ni){sfx('buy');modal('Papiertje gevonden!','Op het papiertje staat de code: 3188',[['Verder',()=>{closeM();credits()}]])}else{sfx('step');toast('Hier ligt niets')}}
+ if(stage>=7)return toast('Je hebt de code al gevonden');if(i===ni){sfx('buy');modal('Papiertje gevonden!','Op het papiertje staat de code: 318',[['Verder',()=>{closeM();credits()}]])}else{sfx('step');toast('Hier ligt niets')}}
 function credits(){state='over';$('ms').style.display='none';$('hn').textContent='';const e=$('cs');e.style.animation='none';void e.offsetWidth;e.style.animation='';$('cr').style.display='block';clearTimeout(ct);ct=setTimeout(endCr,19000)}
 function endCr(){clearTimeout(ct);if($('cr').style.display==='none')return;$('cr').style.display='none';win()}
 function walk(dt,t){const v=w.m.visible=mode==='foot';if(!v||mo)return;
@@ -551,103 +551,105 @@ function loop(t){requestAnimationFrame(loop);const dt=(mo||bigOpen)?0:Math.min(.
  else{orb+=dt*.25;cam.position.set(p.x+Math.cos(orb)*16,6,p.z+Math.sin(orb)*16);cam.lookAt(p.x,1.5,p.z)}
  if(bigOpen)(bv?drawBigE:drawBig)();
  rd.render(sc,cam)}
-</script> 
+</script>
 <script src="/socket.io/socket.io.js"></script>
 <script>
-const socket = io();
-const remotes = {};
-let myId = null;
-function createRemote(d) {
-  const car = mkCar(d.carColor || 0x4cc9f0, dec(d.carType || 1));
-  const man = mkMan(0x39ff8f);
-  const gn = new R.Mesh(new R.BoxGeometry(.2, .25, 1), mat(0x222222));
-  gn.position.set(.5, 1.3, .6);
-  man.add(gn);
-  remotes[d.id] = { data: d, car, man, gn };
-  updateRemote(d);
-}
-
-function updateRemote(d) {
-  let r = remotes[d.id];
-  if (!r) return createRemote(d);
-  if (r.data.carType !== d.carType || r.data.carColor !== d.carColor) {
-    sc.remove(r.car);
-    r.car = mkCar(d.carColor || 0x4cc9f0, dec(d.carType || 1));
-  }
-  r.data = d;
-  const out = (d.loc || 'out') === 'out';
-  r.car.visible = out && d.mode === 'car';
-  r.man.visible = out && d.mode === 'foot';
-  r.gn.visible = !!d.gun;
-  r.car.position.set(d.x, 0, d.z);
-  r.car.rotation.y = d.h;
-  r.man.position.set(d.x, 0, d.z);
-  r.man.rotation.y = d.h;
-}
-
-socket.on('initPlayers', ({ id, players }) => {
-  myId = id;
-  Object.values(players).forEach(pl => {
-    if (pl.id !== myId) createRemote(pl);
-  });
-});
-
-socket.on('playerJoined', pl => {
-  if (pl.id !== myId) {
-    createRemote(pl);
-    toast('Nieuwe speler in de stad!');
-  }
-});
-
-socket.on('playerUpdated', pl => {
-  if (pl.id !== myId) updateRemote(pl);
-});
-
-socket.on('playerLeft', id => {
-  const r = remotes[id];
-  if (r) {
-    sc.remove(r.car);
-    sc.remove(r.man);
-    delete remotes[id];
-  }
-});
-
-socket.on('playerShot', () => sfx('gun'));
-
-socket.on('gotHit', ({ dmg: hitDmg }) => {
-  dmg = Math.min(100, dmg + (hitDmg || 1) * 15);
-  sfx('hit');
-  toast('Beschoten door een andere speler!');
-  if (dmg >= 100 && state === 'play') over('Neergeschoten door een speler');
-});
-
-setInterval(() => {
-  if (!socket.connected) return;
-  const cur = T();
-  socket.emit('state', {
-    x: cur.x,
-    z: cur.z,
-    h: cur.h,
-    mode,
-    loc,
-    carType: CARS.indexOf(C),
-    carColor: pcol || C.c,
-    gun: !!gun
-  });
-}, 50);
-
-addEventListener('keydown', e => {
-  if (e.code === 'Space' && state === 'play' && mode === 'foot' && gun && !mo && !bigOpen) {
-    let hitId = null;
-    Object.values(remotes).forEach(r => {
-      const d = r.data;
-      if ((d.loc || 'out') !== 'out') return;
-      const dx = d.x - w.x, dz = d.z - w.z, dist = Math.hypot(dx, dz);
-      if (dist < 35 && (dx * Math.sin(w.h) + dz * Math.cos(w.h)) / dist > .9) hitId = d.id;
-    });
-    socket.emit('shoot', { hitId, dmg: gun.d });
-  }
-});
-
 requestAnimationFrame(loop);
+/* Multiplayer: alleen actief als de socket.io-server bereikbaar is, anders speel je gewoon solo */
+if(typeof io!=='undefined'){
+  const socket = io();
+  const remotes = {};
+  let myId = null;
+  function createRemote(d) {
+    const car = mkCar(d.carColor || 0x4cc9f0, dec(d.carType || 1));
+    const man = mkMan(0x39ff8f);
+    const gn = new R.Mesh(new R.BoxGeometry(.2, .25, 1), mat(0x222222));
+    gn.position.set(.5, 1.3, .6);
+    man.add(gn);
+    remotes[d.id] = { data: d, car, man, gn };
+    updateRemote(d);
+  }
+
+  function updateRemote(d) {
+    let r = remotes[d.id];
+    if (!r) return createRemote(d);
+    if (r.data.carType !== d.carType || r.data.carColor !== d.carColor) {
+      sc.remove(r.car);
+      r.car = mkCar(d.carColor || 0x4cc9f0, dec(d.carType || 1));
+    }
+    r.data = d;
+    const out = (d.loc || 'out') === 'out';
+    r.car.visible = out && d.mode === 'car';
+    r.man.visible = out && d.mode === 'foot';
+    r.gn.visible = !!d.gun;
+    r.car.position.set(d.x, 0, d.z);
+    r.car.rotation.y = d.h;
+    r.man.position.set(d.x, 0, d.z);
+    r.man.rotation.y = d.h;
+  }
+
+  socket.on('initPlayers', ({ id, players }) => {
+    myId = id;
+    Object.values(players).forEach(pl => {
+      if (pl.id !== myId) createRemote(pl);
+    });
+  });
+
+  socket.on('playerJoined', pl => {
+    if (pl.id !== myId) {
+      createRemote(pl);
+      toast('Nieuwe speler in de stad!');
+    }
+  });
+
+  socket.on('playerUpdated', pl => {
+    if (pl.id !== myId) updateRemote(pl);
+  });
+
+  socket.on('playerLeft', id => {
+    const r = remotes[id];
+    if (r) {
+      sc.remove(r.car);
+      sc.remove(r.man);
+      delete remotes[id];
+    }
+  });
+
+  socket.on('playerShot', () => sfx('gun'));
+
+  socket.on('gotHit', ({ dmg: hitDmg }) => {
+    dmg = Math.min(100, dmg + (hitDmg || 1) * 15);
+    sfx('hit');
+    toast('Beschoten door een andere speler!');
+    if (dmg >= 100 && state === 'play') over('Neergeschoten door een speler');
+  });
+
+  setInterval(() => {
+    if (!socket.connected) return;
+    const cur = T();
+    socket.emit('state', {
+      x: cur.x,
+      z: cur.z,
+      h: cur.h,
+      mode,
+      loc,
+      carType: CARS.indexOf(C),
+      carColor: pcol || C.c,
+      gun: !!gun
+    });
+  }, 50);
+
+  addEventListener('keydown', e => {
+    if (e.code === 'Space' && state === 'play' && mode === 'foot' && gun && !mo && !bigOpen) {
+      let hitId = null;
+      Object.values(remotes).forEach(r => {
+        const d = r.data;
+        if ((d.loc || 'out') !== 'out') return;
+        const dx = d.x - w.x, dz = d.z - w.z, dist = Math.hypot(dx, dz);
+        if (dist < 35 && (dx * Math.sin(w.h) + dz * Math.cos(w.h)) / dist > .9) hitId = d.id;
+      });
+      socket.emit('shoot', { hitId, dmg: gun.d });
+    }
+  });
+}
 </script></body></html>
